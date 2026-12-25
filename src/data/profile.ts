@@ -26,7 +26,7 @@ export const hero = {
   sub: "12+ years of native Swift, now Android in Kotlin too. I build inventory apps for restaurants that keep working offline and sync when the network returns.",
 };
 
-// Section headings: a bold phrase plus one serif-italic accent phrase.
+// Section headings: a plain phrase plus one accent-colour phrase.
 export const headings = {
   about: { label: "Behind the apps", plain: "Building apps that keep working", accent: "when the Wi-Fi doesn't" },
   work: { label: "Selected work", plain: "Apps restaurants run on,", accent: "online or off" },

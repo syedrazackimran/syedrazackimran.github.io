@@ -40,7 +40,7 @@ const pairs = [
   ["muted", "bg", TEXT, "secondary text on the page"],
   ["muted", "card", TEXT, "secondary text in cards"],
   ["muted", "panel", TEXT, "skill panels"],
-  ["accent-text", "bg", TEXT, "serif section labels"],
+  ["accent-text", "bg", TEXT, "section labels"],
   ["accent-text", "card", TEXT, "labels inside cards"],
   ["accent-text", "panel", TEXT, "skill group titles"],
   ["on-accent", "accent", TEXT, "accent buttons"],

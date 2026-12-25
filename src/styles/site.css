@@ -1,6 +1,5 @@
-/* Portfolio theme. Hero and contact panels are always deep green (#06110C) with a photo;
-   content sections are warm cream in light mode and #06110C / #171717 in dark mode.
-   Ink #171717, crimson #A31C1B (lightened to #E14E4D for text on dark).
+/* Portfolio theme. One typeface (Manrope). Cool paper in light mode, navy (#0B0F1A) in dark mode.
+   Ink #171717, blue #2446C7 (lightened to #8AA4FF for text on dark).
    Content is visible by default; motion states apply only once the head script adds .js. */
 
 :root {
@@ -27,7 +26,7 @@
   --hero-accent: #2446c7;
   --hero-line: rgba(23, 23, 23, 0.16);
   --hero-wash: rgba(23, 23, 23, 0.06);
-  --shadow: 0 30px 60px -34px rgba(6, 17, 12, 0.35);
+  --shadow: 0 30px 60px -34px rgba(11, 15, 26, 0.35);
   --sans: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --radius: clamp(28px, 5vw, 64px);
@@ -35,7 +34,7 @@
   --glass-solid: rgba(255, 255, 255, 0.78);
   --glass-border: rgba(255, 255, 255, 0.7);
   --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(255, 255, 255, 0.3);
-  --glass-shadow: 0 18px 50px -22px rgba(70, 30, 20, 0.28);
+  --glass-shadow: 0 18px 50px -22px rgba(20, 30, 70, 0.28);
   --glass-blur: blur(22px) saturate(1.8);
   --aura-1: rgba(36, 70, 199, 0.13);
   --aura-2: rgba(64, 160, 200, 0.14);
@@ -64,8 +63,8 @@
     --hero-line: rgba(244, 242, 236, 0.22);
     --hero-wash: rgba(244, 242, 236, 0.08);
     --shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
-    --glass-bg: rgba(30, 36, 33, 0.48);
-    --glass-solid: rgba(30, 36, 33, 0.82);
+    --glass-bg: rgba(26, 32, 50, 0.48);
+    --glass-solid: rgba(26, 32, 50, 0.82);
     --glass-border: rgba(255, 255, 255, 0.1);
     --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(255, 255, 255, 0.03);
     --glass-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.65);
@@ -96,8 +95,8 @@
   --hero-line: rgba(244, 242, 236, 0.22);
   --hero-wash: rgba(244, 242, 236, 0.08);
   --shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
-  --glass-bg: rgba(30, 36, 33, 0.48);
-  --glass-solid: rgba(30, 36, 33, 0.82);
+  --glass-bg: rgba(26, 32, 50, 0.48);
+  --glass-solid: rgba(26, 32, 50, 0.82);
   --glass-border: rgba(255, 255, 255, 0.1);
   --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(255, 255, 255, 0.03);
   --glass-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.65);
@@ -201,10 +200,6 @@ button {
 .skip:focus {
   top: 12px;
 }
-.serif {
-  font-weight: 400;
-  letter-spacing: 0;
-}
 .muted {
   color: var(--muted);
 }
@@ -264,8 +259,7 @@ button {
 }
 .copied {
   font-size: 0.9rem;
-  font-size: 1.1rem;
-  color: var(--accent-on-deep);
+  color: var(--hero-accent);
   opacity: 0;
   transition: opacity 0.3s;
 }
@@ -1391,7 +1385,9 @@ button {
 .contact .mail {
   display: inline-block;
   margin-top: 30px;
-  font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.1rem, 5.2vw, 2.6rem);
   text-decoration: none;
   border-bottom: 1px solid rgba(244, 242, 236, 0.3);
   transition: border-color 0.3s;
@@ -1436,9 +1432,10 @@ footer .wrap::before {
   white-space: nowrap;
 }
 
-/* Serif italic accent phrase inside headings */
+/* Accent phrase inside headings */
 .accent {
   display: inline-block;
+  font-style: normal;
   font-weight: 500;
   font-size: 0.96em;
   letter-spacing: -0.02em;
@@ -1448,8 +1445,6 @@ footer .wrap::before {
 .contact .accent {
   color: var(--accent-on-deep);
 }
-
-/* Journey card (About) */
 
 /* Intro curtain: first visit per session, motion allowed. Pure CSS so it always clears,
    even if the page script never loads. */
@@ -1706,6 +1701,18 @@ dd {
   }
 
   /* Lists inside a revealed card cascade in, one item after another (--i set by the page script) */
+  .js [data-reveal] :is(.points li, .chip) {
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 0.7s var(--ease),
+      transform 0.8s var(--ease);
+    transition-delay: calc(var(--d, 0s) + 0.25s + var(--i, 0) * 55ms);
+  }
+  .js [data-reveal].in :is(.points li, .chip) {
+    opacity: 1;
+    transform: none;
+  }
 
   /* App artwork opens like a window */
   .js .app[data-reveal] .visual {
@@ -1882,38 +1889,6 @@ body::before {
   }
 }
 
-/* Glass badges floating over the hero photo.
-   The layer has the photo's box, and .badge-frame reproduces its object-fit: cover crop
-   (centred, top-aligned), so positions below are percentages of the picture itself. */
-/* On the plain wall right of the head, and over the leaves left of it */
-/* Narrower photos: the wall beside the head is too small for the full badge */
-@media (prefers-reduced-motion: no-preference) {
-  /* Each badge opens out of its icon, like a Live Activity, then floats */
-}
-@keyframes gb-float {
-  0%,
-  100% {
-    translate: 0 0;
-  }
-  50% {
-    translate: 0 -7px;
-  }
-}
-@keyframes gb-twinkle {
-  0% {
-    rotate: 0deg;
-    scale: 1;
-  }
-  45% {
-    rotate: 72deg;
-    scale: 1.18;
-  }
-  100% {
-    rotate: 0deg;
-    scale: 1;
-  }
-}
-
 /* Glass buttons: ghost pills and the hero text links gain the same lit edge */
 .pill.ghost {
   background: rgba(255, 255, 255, 0.06);
@@ -1932,7 +1907,7 @@ body::before {
 .step.on {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 30px 60px -34px rgba(6, 17, 12, 0.45);
+    0 30px 60px -34px rgba(11, 15, 26, 0.45);
 }
 
 /* Keep the hover lift glow alongside the lit edge */
@@ -1950,7 +1925,6 @@ body::before {
     var(--shadow);
 }
 
-/* The journey card: the timeline fills the card instead of leaving a gap above it */
 
 /* Recommendations: long quotes sit on near-solid glass (no blur) so contrast is fixed */
 .recs {
@@ -2055,13 +2029,20 @@ body::before {
   background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(36, 70, 199, 0.09), transparent 50%);
   transition: opacity 0.5s var(--ease);
 }
-/* On dark, crimson and dark-theme cards a white wash is too strong; a lighter glow reads as light */
+/* On accent and dark-theme cards a white wash is too strong; a lighter glow reads as light */
+:is(.case, .pillar:nth-child(2), .pillar:nth-child(3), .app .visual) > .spot,
+[data-shown="dark"] .spot {
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.12), transparent 45%);
+}
 [data-shown="dark"] .spot {
   background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.12), transparent 45%);
 }
 @media (hover: hover) and (pointer: fine) {
   .interactive:hover > .spot {
     opacity: 1;
+  }
+  :is(.pillar, .role, .skill, .rec).interactive:hover {
+    border-color: color-mix(in srgb, var(--accent-text) 28%, var(--glass-border));
   }
   /* Lit edge brightens under the pointer */
   .js .tilt[data-reveal].in:hover,
@@ -2081,6 +2062,7 @@ body::before {
 }
 /* Touch: a quick press so cards still answer a tap */
 @media (hover: none) {
+  .js :is(.pillar, .role, .skill, .rec)[data-reveal].in:active,
   .js .app[data-reveal].in:active .visual {
     transform: scale(0.985);
     transition: transform 0.15s ease-out;
@@ -2090,14 +2072,15 @@ body::before {
 /* The hero text now closes the panel, so it needs its own bottom space */
 .hero-inner {
   padding-bottom: clamp(40px, 7vh, 72px);
-}
-/* Keeps the App Store button on the right when the case details wrap */
-.case .meta > .pill {
-  margin-left: auto;
-}
-/* Toast Now has a fourth detail: the App Store rating */
+}/* Toast Now has a fourth detail: the App Store rating */
 @media (min-width: 901px) {
   .case .meta:has(div:nth-child(4)) {
     grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  }
+}
+@media (min-width: 701px) and (max-width: 900px) {
+  .case .meta:has(div:nth-child(4)) > .pill {
+    grid-column: 1 / -1;
+    justify-self: end;
   }
 }
