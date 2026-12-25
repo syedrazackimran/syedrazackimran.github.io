@@ -29,7 +29,7 @@ export const hero = {
 // Section headings: a plain phrase plus one accent-colour phrase.
 export const headings = {
   about: { label: "Behind the apps", plain: "Building apps that keep working", accent: "when the Wi-Fi doesn't" },
-  work: { label: "Selected work", plain: "Apps restaurants run on,", accent: "online or off" },
+  work: { label: "Selected work", plain: "Apps restaurants run on,", accent: "every day" },
   awards: { label: "Hackathons and recognition", plain: "Proud moments at", accent: "Toast hackathons" },
   apps: { label: "My own apps", plain: "Built and shipped on", accent: "my own time" },
   experience: { label: "Experience", plain: "12+ years,", accent: "two countries" },
@@ -38,7 +38,7 @@ export const headings = {
 };
 
 export const about =
-  "I'm a senior iOS developer and mobile team lead. I build clean, layered apps that keep working offline, and I own them from first design to App Store release.";
+  "I'm a senior iOS developer and mobile team lead. I build clean, layered apps and own them from first design to App Store release.";
 
 export const summary =
   "Senior iOS Developer with 12+ years of native iOS experience, including team-lead roles in India and Cambodia. I build production apps in Swift and SwiftUI (UIKit where it fits) with clean, layered architecture, offline-first storage and secure authentication. I own features end to end, from design to App Store release, and mentor developers in Agile teams. I recently started contributing to the Toast Now Android app in Kotlin.";
@@ -81,7 +81,7 @@ export const caseStudies: CaseStudy[] = [
     company: "Toast, Inc. Retail Inventory team",
     url: "https://apps.apple.com/us/app/toast-now/id6444586410",
     intro:
-      "Toast's restaurant management app. I build the inventory features that let managers mark items in or out of stock and keep availability in sync across every location, online or offline.",
+      "Toast's restaurant management app. I build the inventory features that let managers mark items in or out of stock and keep availability in sync across every location.",
     points: [
       "Inventory keeps working offline and syncs when the connection returns",
       "Built in Swift and SwiftUI, integrated with the inventory APIs",

@@ -620,7 +620,7 @@ button {
   max-width: 26ch;
 }
 
-/* About bento */
+/* About */
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -2034,9 +2034,6 @@ body::before {
 [data-shown="dark"] .spot {
   background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.12), transparent 45%);
 }
-[data-shown="dark"] .spot {
-  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.12), transparent 45%);
-}
 @media (hover: hover) and (pointer: fine) {
   .interactive:hover > .spot {
     opacity: 1;
@@ -2072,7 +2069,8 @@ body::before {
 /* The hero text now closes the panel, so it needs its own bottom space */
 .hero-inner {
   padding-bottom: clamp(40px, 7vh, 72px);
-}/* Toast Now has a fourth detail: the App Store rating */
+}
+/* Toast Now has a fourth detail: the App Store rating */
 @media (min-width: 901px) {
   .case .meta:has(div:nth-child(4)) {
     grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
@@ -2082,5 +2080,18 @@ body::before {
   .case .meta:has(div:nth-child(4)) > .pill {
     grid-column: 1 / -1;
     justify-self: end;
+  }
+}
+
+/* Desktop: lift the headline into the open wall; the motto stays low, clear of the face */
+@media (min-width: 901px) {
+  .hero-inner > div:first-child {
+    margin-bottom: clamp(0px, 11vh, 120px);
+  }
+}
+/* Tablet: case details line up when one wraps */
+@media (min-width: 701px) and (max-width: 900px) {
+  .case .meta {
+    align-items: start;
   }
 }
