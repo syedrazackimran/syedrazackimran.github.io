@@ -24,12 +24,6 @@ export const hero = {
   title: ["Senior iOS", "Developer"],
   quote: ["Think like a user.", "Do like a developer."],
   sub: "12+ years of native Swift, now Android in Kotlin too. I build inventory apps for restaurants that keep working offline and sync when the network returns.",
-  services: [
-    { n: "01", t: "iOS, Swift and SwiftUI" },
-    { n: "02", t: "Android, Kotlin" },
-    { n: "03", t: "Offline-first apps" },
-    { n: "04", t: "Mobile team lead" },
-  ],
 };
 
 // Section headings: a bold phrase plus one serif-italic accent phrase.
@@ -38,37 +32,10 @@ export const headings = {
   work: { label: "Selected work", plain: "Apps restaurants run on,", accent: "online or off" },
   awards: { label: "Hackathons and recognition", plain: "Proud moments at", accent: "Toast hackathons" },
   apps: { label: "My own apps", plain: "Built and shipped on", accent: "my own time" },
-  how: { label: "How I work", plain: "Built to last,", accent: "not just to demo" },
   experience: { label: "Experience", plain: "12+ years,", accent: "two countries" },
   skills: { label: "Skills", plain: "The", accent: "toolkit" },
   recommendations: { label: "Recommendations", plain: "In my", accent: "colleagues' words" },
 };
-
-// The About card that replaces a second copy of the photo.
-export const journey = [
-  { year: "2014", place: "Chennai", what: "iOS developer" },
-  { year: "2016", place: "Phnom Penh", what: "iOS team lead, then mobile team lead" },
-  { year: "2020", place: "Chennai", what: "Senior engineer, xtraCHEF by Toast" },
-];
-
-// Plain text names, no logos.
-export const companies = ["xtraCHEF by Toast", "SkyBooking", "Nanita Tech", "Casperon Technologies", "JEMS Nets Solutions"];
-
-// The two platforms, stated honestly: iOS is the 12-year core, Android is recent.
-export const tracks = [
-  {
-    platform: "iOS",
-    since: "12+ years",
-    text: "Production apps in Swift and SwiftUI, UIKit where it fits. MVVM-C and Clean Architecture, offline-first storage, secure sign-in and App Store releases owned end to end.",
-    stack: ["Swift", "SwiftUI", "UIKit", "SwiftData", "Core Data", "XCTest"],
-  },
-  {
-    platform: "Android",
-    since: "Recently started",
-    text: "Contributing to the Toast Now Android app in Kotlin, so the inventory work I do on iOS now reaches both mobile platforms.",
-    stack: ["Kotlin", "Toast Now Android"],
-  },
-];
 
 export const about =
   "I'm a senior iOS developer and mobile team lead. I build clean, layered apps that keep working offline, and I own them from first design to App Store release.";
@@ -95,14 +62,6 @@ export const keywords = [
   "Clean Architecture",
   "Chennai",
 ];
-
-// Hero cards. The rating is Toast Now's (the app's, not mine), filled from apps.json at build time.
-export const creds = {
-  years: { tag: "Experience", value: 12, suffix: "+ yrs", label: "Native iOS. Swift, SwiftUI and UIKit." },
-  rating: { tag: "Toast Now", label: "App Store rating" },
-  countries: { tag: "Leadership", value: 2, label: "Countries where I've led iOS teams: India and Cambodia." },
-  hackathon: { tag: "Toast Hackathon 2026", value: "2nd", label: "in India, and 8th across all of Toast." },
-};
 
 export type CaseStudy = {
   key: "toastNow" | "xtrachef";
@@ -264,8 +223,6 @@ export const recommendations: Recommendation[] = [
     text: "Imran was an exceptional leader with deep expertise in Swift, iOS SDKs, and mobile architecture. He consistently guided our team toward best practices, clean code, and scalable design patterns.",
   },
 ];
-
-export const motto = { l1: "Think like a user.", l2: "Do like a developer.", caption: "My rule for every feature I build" };
 
 export const pillars = [
   { title: "Clean layers", text: "MVVM-C and Clean Architecture with real dependency injection, not singletons.", icon: "layers" },

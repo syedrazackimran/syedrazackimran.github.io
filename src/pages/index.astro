@@ -8,7 +8,6 @@ import apps from "../data/apps.json";
 import {
   availabilityLine,
   caseStudies,
-  companies,
   config,
   contact,
   education,
@@ -24,9 +23,7 @@ import {
   tmdbAttribution,
   publisherNote,
   recommendations,
-  tracks,
   headings,
-  journey,
 } from "../data/profile";
 
 type Store = { name: string; rating: number | null; ratingCount: number; screenshots: number };
@@ -44,6 +41,7 @@ const caseMeta = {
     { k: "Company", v: "Toast, Inc." },
     { k: "Platform", v: "iOS, now Android too" },
     { k: "Team", v: "Retail Inventory" },
+    { k: "App Store rating", v: `${rating.toFixed(1)} from ${ratingCount} ratings` },
   ],
   xtrachef: [
     { k: "Company", v: "Toast, Inc." },
@@ -97,29 +95,6 @@ const keepTogether = (t: string) => t.replace(/Wi-Fi/g, '<span class="nowrap">Wi
           fetchpriority="high"
         />
       </div>
-      {/* Floating glass badges over the photo; the same facts are in the page text, so screen readers skip them. */}
-      <div class="glass-badges" aria-hidden="true">
-        {/* Sized like the photo's crop, so the badges keep their place beside the face at every width. */}
-        <div class="badge-frame">
-          <p class="gbadge g1">
-            <span class="gb-ic"><Icon name="phone" size={16} /></span>
-            <span class="gb-t">
-              <b>
-                {rating.toFixed(1)}
-                <span class="stars" style={`--fill:${(100 - (rating / 5) * 100).toFixed(1)}%`}>
-                  <svg viewBox="0 0 116 20"><defs><g id="gb-star" transform="scale(.83)"><path d="M12 2.6l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17.1l-5.9 3.3 1.3-6.5L2.5 9.4l6.6-.8z" /></g></defs><use href="#gb-star" x="0" /><use href="#gb-star" x="24" /><use href="#gb-star" x="48" /><use href="#gb-star" x="72" /><use href="#gb-star" x="96" /></svg>
-                  <svg viewBox="0 0 116 20" class="on"><use href="#gb-star" x="0" /><use href="#gb-star" x="24" /><use href="#gb-star" x="48" /><use href="#gb-star" x="72" /><use href="#gb-star" x="96" /></svg>
-                </span>
-              </b>
-              <small>Toast Now · {ratingCount} ratings</small>
-            </span>
-          </p>
-          <p class="gbadge g2">
-            <span class="gb-ic"><Icon name="spark" size={16} /></span>
-            <span class="gb-t"><b>2nd in India</b><small>Toast Hackathon 2026</small></span>
-          </p>
-        </div>
-      </div>
       <div class="wrap">
         <div class="hero-inner">
           <div>
@@ -151,33 +126,8 @@ const keepTogether = (t: string) => t.replace(/Wi-Fi/g, '<span class="nowrap">Wi
             </div>
           </div>
         </div>
-        <ul class="services" aria-label="What I do">
-          {
-            hero.services.map((s, i) => (
-              <li style={`--i:${i}`}>
-                <b>
-                  <span>#</span>
-                  {s.n}
-                </b>
-                <p>{s.t}</p>
-              </li>
-            ))
-          }
-        </ul>
       </div>
     </section>
-
-    <div class="strip">
-      <div class="wrap">
-        <p class="lbl">Where I've built mobile apps since 2014</p>
-        <div class="marquee">
-          <ul class="track" aria-label="Companies">
-            {companies.map((c) => <li>{c}</li>)}
-            {companies.map((c) => <li aria-hidden="true">{c}</li>)}
-          </ul>
-        </div>
-      </div>
-    </div>
 
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="wrap">
@@ -191,41 +141,16 @@ const keepTogether = (t: string) => t.replace(/Wi-Fi/g, '<span class="nowrap">Wi
           </div>
         </div>
 
-        <ul class="bento">
-          <li class="tile journey" data-reveal>
-            <p class="kicker">The journey</p>
-            <p class="fig"><span data-count="12">12</span>+<span class="unit">years</span></p>
-            <ol class="path">
-              {
-                journey.map((j) => (
-                  <li>
-                    <time datetime={j.year}>{j.year}</time>
-                    <span><b>{j.place}</b>{j.what}</span>
-                  </li>
-                ))
-              }
-            </ol>
-          </li>
-          <li class="tile crimson" data-reveal style="--d:.08s">
-            <p class="kicker">Reliability</p>
-            <p class="fig"><span data-count="99">99</span>%</p>
-            <p class="cap-sm">98–99% crash-free on Toast Now, backed by unit tests, Crashlytics and CI/CD.</p>
-          </li>
-          <li class="tile deep" data-reveal style="--d:.16s">
-            <p class="kicker">Toast Now</p>
-            <p class="fig">
-              <span data-count={rating} data-dec="1">{rating.toFixed(1)}</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.6l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17.1l-5.9 3.3 1.3-6.5L2.5 9.4l6.6-.8z" /></svg>
-              <span class="sr-only">out of 5</span>
-            </p>
-            <p class="cap-sm">App Store rating from {ratingCount} ratings. The app I build inventory features for.</p>
-          </li>
+        <ul class="pillars">
           {
-            tracks.map((t, i) => (
-              <li class="tile track" data-reveal style={`--d:${0.08 + i * 0.08}s`}>
-                <p class="since">{t.since}</p>
-                <h3>{t.platform}</h3>
-                <p>{t.text}</p>
+            pillars.map((p, i) => (
+              <li class="pillar" data-reveal style={`--d:${i * 0.08}s`}>
+                <span class="ic">
+                  <Icon name={p.icon === "check" ? "circlecheck" : p.icon} size={26} />
+                </span>
+                <span class="bar" aria-hidden="true" />
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
               </li>
             ))
           }
@@ -428,34 +353,6 @@ const keepTogether = (t: string) => t.replace(/Wi-Fi/g, '<span class="nowrap">Wi
             </ul>
           )
         }
-      </div>
-    </section>
-
-    <section class="section" id="how" aria-labelledby="how-title">
-      <div class="wrap">
-        <div class="head">
-          <h2 id="how-title" data-reveal>
-            <span class="label">{headings.how.label}</span><span class="sr-only">: </span>
-            <span class="big">{headings.how.plain} <em class="accent" set:html={keepTogether(headings.how.accent)} /></span>
-          </h2>
-          <div class="side" data-reveal style="--d:.1s">
-            <p>The habits I bring to every codebase, at work and in my own apps.</p>
-          </div>
-        </div>
-        <ul class="pillars">
-          {
-            pillars.map((p, i) => (
-              <li class="pillar" data-reveal style={`--d:${i * 0.08}s`}>
-                <span class="ic">
-                  <Icon name={p.icon === "check" ? "circlecheck" : p.icon} size={26} />
-                </span>
-                <span class="bar" aria-hidden="true" />
-                <h3>{p.title}</h3>
-                <p>{p.text}</p>
-              </li>
-            ))
-          }
-        </ul>
       </div>
     </section>
 
