@@ -40,7 +40,8 @@ for (const scheme of ["light", "dark"]) {
   const h1 = await page.locator("h1").textContent();
   const fontsOk = await page.evaluate(async () => {
     await document.fonts.ready;
-    return ["Bricolage Grotesque", "Atkinson Hyperlegible Next"].every((f) => document.fonts.check(`16px "${f}"`));
+    // fonts.check() is true for unknown families, so look for the loaded faces themselves
+    return [...document.fonts].some((f) => f.family.replace(/"/g, "") === "Manrope" && f.status === "loaded");
   });
   const imgsOk = await page.evaluate(() => [...document.images].filter((i) => i.loading !== "lazy").every((i) => i.complete && i.naturalWidth > 0));
   record("offline reload", Boolean(h1?.includes("Senior iOS")) && failed.length === 0, `h1 rendered, ${failed.length} failed requests${failed.length ? `: ${failed.slice(0, 3).join(", ")}` : ""}`);
@@ -59,7 +60,7 @@ for (const scheme of ["light", "dark"]) {
     figures: [...document.querySelectorAll("[data-count]")].map((e) => e.textContent),
     animations: document.getAnimations().filter((a) => a.playState === "running" && (a.effect?.getTiming().duration ?? 0) > 1).length,
   }));
-  record("reduced motion", state.figures.join("|") === "12|99|4.9|7.3" && state.animations === 0, `figures ${state.figures.join(", ")} immediately; ${state.animations} running animations`);
+  record("reduced motion", state.figures.join("|") === "7.3" && state.animations === 0, `figures ${state.figures.join(", ")} immediately; ${state.animations} running animations`);
   await page.close();
 }
 
@@ -72,7 +73,7 @@ for (const scheme of ["light", "dark"]) {
   await page.waitForTimeout(2000);
   await page.waitForTimeout(1500);
   const end = await page.evaluate(() => [...document.querySelectorAll("[data-count]")].map((e) => e.textContent));
-  record("count-up settles", end.join("|") === "12|99|4.9|7.3", `mid-way ${mid.join(", ")}; final ${end.join(", ")}`);
+  record("count-up settles", end.join("|") === "7.3", `mid-way ${mid.join(", ")}; final ${end.join(", ")}`);
   await page.close();
 }
 
@@ -82,7 +83,7 @@ for (const scheme of ["light", "dark"]) {
   await page.goto(`${base}/`, { waitUntil: "load" });
   await page.waitForTimeout(150);
   const snap = await page.evaluate(() => [...document.querySelectorAll("[data-count]")].map((e) => e.textContent));
-  record("figures in a snapshot", snap.join("|") === "12|99|4.9|7.3", `text right after load: ${snap.join(", ")}`);
+  record("figures in a snapshot", snap.join("|") === "7.3", `text right after load: ${snap.join(", ")}`);
   await page.close();
 }
 

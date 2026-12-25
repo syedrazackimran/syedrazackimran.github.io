@@ -52,7 +52,7 @@ const io = new IntersectionObserver(
 );
 document.querySelectorAll("[data-reveal]").forEach((el) => {
   // Order for the cascade inside each revealed card (CSS staggers by --i).
-  el.querySelectorAll<HTMLElement>(".points li, .chip, .path li").forEach((item, i) => item.style.setProperty("--i", String(i)));
+  el.querySelectorAll<HTMLElement>(".points li, .chip").forEach((item, i) => item.style.setProperty("--i", String(i)));
   io.observe(el);
 });
 
@@ -61,8 +61,8 @@ const bar = document.getElementById("top-bar");
 const hero = document.querySelector<HTMLElement>(".hero");
 const links = [...document.querySelectorAll<HTMLAnchorElement>(".top nav a")];
 const sections = links.map((a) => document.querySelector(a.getAttribute("href") ?? ""));
-// The photo lags the scroll and the glass badges lead it, so they read as two layers.
-const depthLayers = [...document.querySelectorAll<HTMLElement>(".hero-photo, .glass-badges")];
+// The photo lags the scroll for a little depth.
+const depthLayers = [...document.querySelectorAll<HTMLElement>(".hero-photo")];
 const cases = [...document.querySelectorAll<HTMLElement>(".case")];
 const stacking = window.matchMedia("(min-width: 901px)");
 let queued = false;
@@ -203,8 +203,8 @@ renderTheme();
 /* Interactive cards: a soft light follows the pointer across the glass, and short-label cards
    tilt slightly towards it. Mouse and trackpad only; touch gets a press state in CSS. */
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-const tiltable = (el: Element) => el.matches(".tile, .pillar, .app .visual");
-document.querySelectorAll<HTMLElement>(".tile, .pillar, .role, .skill, .rec, .case, .app .visual").forEach((card) => {
+const tiltable = (el: Element) => el.matches(".pillar, .app .visual");
+document.querySelectorAll<HTMLElement>(".pillar, .role, .skill, .rec, .case, .app .visual").forEach((card) => {
   const spot = document.createElement("span");
   spot.className = "spot";
   spot.setAttribute("aria-hidden", "true");

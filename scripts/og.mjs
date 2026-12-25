@@ -1,4 +1,4 @@
-// Builds public/og.png (1200x630) in the site's style: deep green, photo on the right,
+// Builds public/og.png (1200x630) in the site's style: navy, photo on the right,
 // serif greeting, bold title. Kept to one gradient-free tree (satori clips later siblings
 // of background-clip text, so there is none here).
 import { readFile, writeFile } from "node:fs/promises";
@@ -13,13 +13,13 @@ const photo = await sharp(new URL("../src/assets/portrait-hero.jpg", import.meta
 
 const h = (type, style, children) => ({ type, props: { style, children } });
 
-const tree = h("div", { width: 1200, height: 630, display: "flex", position: "relative", backgroundColor: "#06110C", color: "#F4F2EC", fontFamily: "Jakarta" }, [
+const tree = h("div", { width: 1200, height: 630, display: "flex", position: "relative", backgroundColor: "#0b0f1a", color: "#F4F2EC", fontFamily: "Jakarta" }, [
   { type: "img", props: { src: `data:image/jpeg;base64,${photo.toString("base64")}`, width: 560, height: 747, style: { position: "absolute", right: 0, top: 0 } } },
-  h("div", { position: "absolute", inset: 0, display: "flex", backgroundImage: "linear-gradient(90deg, #06110C 48%, rgba(6,17,12,0.75) 62%, rgba(6,17,12,0.1) 85%)" }, ""),
-  h("div", { position: "absolute", left: 0, right: 0, bottom: 0, height: 260, display: "flex", backgroundImage: "linear-gradient(0deg, #06110C 10%, rgba(6,17,12,0))" }, ""),
-  h("div", { position: "absolute", left: 72, top: 64, display: "flex", fontFamily: "Serif", fontSize: 34 }, "Imran"),
+  h("div", { position: "absolute", inset: 0, display: "flex", backgroundImage: "linear-gradient(90deg, #0b0f1a 48%, rgba(11,15,26,0.75) 62%, rgba(11,15,26,0.1) 85%)" }, ""),
+  h("div", { position: "absolute", left: 0, right: 0, bottom: 0, height: 260, display: "flex", backgroundImage: "linear-gradient(0deg, #0b0f1a 10%, rgba(11,15,26,0))" }, ""),
+  h("div", { position: "absolute", left: 72, top: 64, display: "flex", fontSize: 34 }, "Imran"),
   h("div", { position: "absolute", left: 72, top: 210, display: "flex", flexDirection: "column" }, [
-    h("div", { display: "flex", fontFamily: "Serif", fontSize: 40, color: "#E65B59" }, "Hey, I'm Imran,"),
+    h("div", { display: "flex", fontSize: 40, color: "#8aa4ff" }, "Hey, I'm Imran,"),
     h("div", { display: "flex", fontSize: 100, fontWeight: 700, letterSpacing: -4.5, lineHeight: 0.95, marginTop: 10 }, "Senior iOS"),
     h("div", { display: "flex", fontSize: 100, fontWeight: 700, letterSpacing: -4.5, lineHeight: 0.95 }, "Developer"),
   ]),
@@ -36,7 +36,6 @@ const svg = await satori(tree, {
   fonts: [
     { name: "Jakarta", data: await file("@fontsource/manrope/files/manrope-latin-400-normal.woff"), weight: 400, style: "normal" },
     { name: "Jakarta", data: await file("@fontsource/manrope/files/manrope-latin-800-normal.woff"), weight: 700, style: "normal" },
-    { name: "Serif", data: await file("@fontsource/playfair-display/files/playfair-display-latin-500-italic.woff"), weight: 400, style: "normal" },
   ],
 });
 await writeFile(new URL("../public/og.png", import.meta.url), await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toBuffer());
