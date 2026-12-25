@@ -31,7 +31,6 @@ const fonts = {
   body: await font("@fontsource-variable/atkinson-hyperlegible-next", "atkinson-hyperlegible-next-latin-wght-normal.woff2"),
   bodyItalic: await font("@fontsource-variable/atkinson-hyperlegible-next", "atkinson-hyperlegible-next-latin-wght-italic.woff2"),
   head: await font("@fontsource-variable/manrope", "manrope-latin-wght-normal.woff2"),
-  serif: await font("@fontsource/playfair-display", "playfair-display-latin-400-italic.woff2"),
 };
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -152,16 +151,15 @@ const html = `<!doctype html>
 @font-face { font-family: Body; src: url(${fonts.body}) format("woff2"); font-weight: 200 800; }
 @font-face { font-family: Body; src: url(${fonts.bodyItalic}) format("woff2"); font-weight: 200 800; font-style: italic; }
 @font-face { font-family: Head; src: url(${fonts.head}) format("woff2"); font-weight: 200 800; }
-@font-face { font-family: Accent; src: url(${fonts.serif}) format("woff2"); font-style: italic; }
 @page { size: A4; margin: 15mm 16mm 14mm; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-:root { --ink: #1a1a1a; --muted: #55524c; --accent: #a31c1b; --line: #e3ded4; }
+:root { --ink: #1a1a1a; --muted: #55524c; --accent: #2446c7; --line: #dde2ec; }
 body { font: 9.6pt/1.45 Body, sans-serif; color: var(--ink); }
 a { color: inherit; text-decoration: none; }
 b { font-weight: 700; }
 header { padding-bottom: 10pt; border-bottom: 1.5pt solid var(--ink); }
 h1 { font: 800 24pt/1.05 Head, sans-serif; letter-spacing: -0.02em; }
-.title { margin-top: 3pt; margin-bottom: 5pt; font: italic 13pt/1.2 Accent, serif; color: var(--accent); }
+.title { margin-top: 3pt; margin-bottom: 5pt; font: 600 12.5pt/1.2 Head, sans-serif; color: var(--accent); }
 .contacts { margin-top: 2pt; display: flex; flex-wrap: wrap; gap: 2pt 0; font-size: 8.8pt; color: var(--muted); }
 .contacts > * + *::before { content: "·"; margin: 0 6pt; color: var(--accent); }
 .contacts a { color: var(--ink); }
@@ -177,7 +175,7 @@ h2 { break-after: avoid; }
 .job + .job, .proj + .proj { margin-top: 9pt; }
 .job-head { display: flex; justify-content: space-between; gap: 12pt; align-items: baseline; }
 .job-head h3 { font: 700 10.5pt/1.3 Head, sans-serif; }
-.job-head .co { font-family: Accent, serif; font-style: italic; font-weight: 400; color: var(--accent); font-size: 10.5pt; }
+.job-head .co { font-weight: 600; color: var(--accent); font-size: 10.5pt; }
 .job-head .when { flex: none; font-size: 8.8pt; color: var(--muted); text-align: right; }
 .job-head .when b { color: var(--ink); font-weight: 700; }
 .meta { font-size: 8.6pt; color: var(--muted); }

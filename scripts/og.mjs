@@ -1,5 +1,5 @@
 // Builds public/og.png (1200x630) in the site's style: navy, photo on the right,
-// serif greeting, bold title. Kept to one gradient-free tree (satori clips later siblings
+// greeting, bold title. Kept to one gradient-free tree (satori clips later siblings
 // of background-clip text, so there is none here).
 import { readFile, writeFile } from "node:fs/promises";
 import satori from "satori";
