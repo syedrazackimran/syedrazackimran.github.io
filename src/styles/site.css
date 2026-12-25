@@ -2102,3 +2102,13 @@ body::before {
 .case::after {
   border-radius: inherit;
 }
+
+/* Code snow sits above the photo wash and below the hero text */
+.snow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
