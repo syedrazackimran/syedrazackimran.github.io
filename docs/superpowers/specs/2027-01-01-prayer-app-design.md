@@ -9,13 +9,14 @@ A calm, minimal, premium iPhone app for daily prayer that feels like a real, nat
 
 The owner is building it for their portfolio and their own daily use. Downloads and income are not goals, so quality and trust come before feature count.
 
-## Release order **(proposed, not yet approved)**
+## Release order
 
 1. A real-iPhone Fajr alarm test, before anything else.
-2. First release, through TestFlight on the owner's phone and then the App Store: prayer times, alerts, Suhoor and Iftar, jamaat times, Qibla, nearby masjid, Home and Lock Screen widgets. Aim for before Ramadan (about 8 February 2027), but move the date if alerts are not reliable.
-3. Next: Guide (after scholar review), Calendar, Hijri adjustment file.
+2. First release, through TestFlight on the owner's phone and then the App Store: prayer times, alerts, Suhoor and Iftar, Qibla, Home and Lock Screen widgets. Aim for before Ramadan (probably 9 February 2027 in India), but move the date if alerts are not reliable.
+3. Update: nearby masjid and jamaat times.
+4. Later: Guide (after scholar review), Calendar, Hijri adjustment file.
 
-The first release has no Guide or Calendar tab. Today still shows the Hijri date.
+The first release has no Masjid, Guide or Calendar tab. Today still shows the Hijri date.
 
 ## Goals
 
@@ -244,7 +245,7 @@ Settings and saved city stay on the phone. No account, analytics or server of ou
 
 ## Open with the owner
 
-- **Scope against the date.** 1 Ramadan is 8 February by Umm al-Qura, probably 9 February in India. A smaller Ramadan build would move Masjid search and jamaat times to an update.
+- The build plan is in `docs/superpowers/plans/2027-01-01-prayer-app.md`.
 - **Scholar:** a name by about 10 January and answers by about 25 January (proposed).
 - **iOS 26 minimum:** confirm the owner's iPhone runs it.
 - **Mosque timetable:** needed early, to check the Karachi method and the Asr default.
