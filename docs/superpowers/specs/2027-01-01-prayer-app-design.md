@@ -12,7 +12,7 @@ The owner is building it for their portfolio, for their own daily use and for th
 ## Release order **(proposed, not yet approved)**
 
 1. A real-iPhone Fajr alarm test, before anything else.
-2. First release, through TestFlight to the community and then the App Store: prayer times, alerts, Qibla, nearby masjid, Home and Lock Screen widgets. Aim for before Ramadan (about 8 February 2027), but move the date if alerts are not reliable.
+2. First release, through TestFlight to the community and then the App Store: prayer times, alerts, Suhoor and Iftar, jamaat times, Qibla, nearby masjid, Home and Lock Screen widgets. Aim for before Ramadan (about 8 February 2027), but move the date if alerts are not reliable.
 3. Next: Guide (after scholar review), Calendar, Hijri adjustment file.
 
 The first release has no Guide or Calendar tab. Today still shows the Hijri date.
@@ -30,7 +30,7 @@ Moon phase, moonrise and moonset. Quran, duas, how-to-pray and Wudu lessons. Liv
 
 ## Anti-goals
 
-Ads, sign-in, social features, analytics tracking, clutter, or anything that shows a time the alerts do not follow.
+Ads, sign-in, social features, analytics tracking, clutter, or a prayer time on screen that differs from the time its alert follows. Jamaat times are a separate, labelled thing.
 
 ## Constraints
 
@@ -126,7 +126,7 @@ One school setting (Hanafi or Shafi) drives both Asr time and rak'at tables. Mal
 
 ### Settings
 
-Alert per prayer, reminder before prayer (default off **(my call)**), calculation method, Asr school, minute adjustment per prayer (±30), avoid-time margins, Duha and Tahajjud reminders (default off), Hijri offset, location.
+Alert per prayer, Ramadan view and Suhoor alarm, jamaat times, reminder before prayer (default off **(my call)**), calculation method, Asr school, minute adjustment per prayer (±30), avoid-time margins, Duha and Tahajjud reminders (default off), Hijri offset, location.
 
 ### First launch
 
@@ -148,6 +148,22 @@ Explain location, then ask "While Using" permission (or search a city). Ask Hana
 - Tahajjud: last third of the night from Maghrib to the next Fajr.
 - Location: Core Location, reduced accuracy is enough. City search with MapKit on submit; save the result with its time zone. A city chosen by hand stays until the user changes it. When using the phone's location, recheck when the app opens; if the phone has moved more than 25 km **(my call)**, update times and alerts and say so.
 - Offline: times still work from coordinates or the saved city. City search needs internet.
+
+## Suhoor and Iftar
+
+- On during Ramadan, by the app's Hijri date including the user's offset. Settings has Ramadan view: Automatic, On or Off, because local moon sighting can differ by a day **(my call)**.
+- Today shows "Suhoor ends" (Fajr time) and "Iftar" (Maghrib time) above the timetable, and the next-prayer card counts down to whichever comes next. No separate Imsak margin **(my call)**.
+- Suhoor wake alarm: off until the user turns it on, default 45 minutes before Fajr, adjustable **(my call)**. It uses AlarmKit.
+- Widgets show Suhoor or Iftar in place of the next prayer.
+- The Maghrib alert serves as the Iftar alert.
+
+## Jamaat times
+
+- The user types the jamaat times of one chosen masjid: each of the five prayers and Jumu'ah, as a clock time or as minutes after the adhan time **(my call)**. Start from a row in the Masjid tab, or type a name.
+- Today shows the jamaat time under the prayer time, labelled "Jamaat". Optional reminder before jamaat, off by default.
+- Jamaat times never change prayer times or prayer alerts.
+- Show the date they were last edited. Hide them when the phone is more than 25 km from that masjid, or, for a typed name, from where they were entered **(my call)**.
+- Stored on the phone only. No sharing between users.
 
 ## Alerts and Adhan
 
