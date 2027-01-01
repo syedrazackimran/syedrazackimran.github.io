@@ -12,7 +12,7 @@ The owner is building it for their portfolio and their own daily use. Downloads 
 ## Release order
 
 1. A real-iPhone Fajr alarm test, before anything else.
-2. First release, through TestFlight on the owner's phone and then the App Store: prayer times, alerts, Suhoor and Iftar, Qibla, Home and Lock Screen widgets. Aim for before Ramadan (probably 9 February 2027 in India), but move the date if alerts are not reliable.
+2. First release, through TestFlight on the owner's phone and then the App Store: prayer times, alerts, Suhoor and Iftar, the Jumu'ah time and reminder, Qibla, Home and Lock Screen widgets. Aim for before Ramadan (probably 9 February 2027 in India), but move the date if alerts are not reliable.
 3. Update: nearby masjid and jamaat times.
 4. Later: Guide (after scholar review), Calendar, Hijri adjustment file.
 
@@ -166,6 +166,10 @@ A scholar confirms the avoid times, Duha, Tahajjud and their wording. Until conf
 - Suhoor wake alarm: off until the user turns it on, default 45 minutes before Fajr, adjustable **(my call)**. It uses AlarmKit.
 - Widgets use the same labels.
 - The Maghrib alert serves as the Iftar alert.
+
+## Jumu'ah time and reminder (first release)
+
+The user types their masjid's name and Jumu'ah time in Settings. On Fridays, Today shows it under Jumu'ah, labelled "Jamaat", with an optional reminder (default 30 minutes before). It never changes the Dhuhr time or alert. It is hidden more than 25 km from where it was entered **(my call)**.
 
 ## Jamaat times
 

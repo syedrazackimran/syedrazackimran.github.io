@@ -2,6 +2,8 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
+**Status:** approved by the owner on 1 January 2027, including the Jumu'ah time and reminder (Task 9A).
+
 **Goal:** An iPhone prayer app with reliable alerts, Suhoor and Iftar, Qibla and widgets, followed by nearby masjid and jamaat times.
 
 **Architecture:** All time, calendar and scheduling rules are pure functions in a `PrayerCore` module that the app and the widgets share. System services sit behind TCA dependency clients. Features are TCA 1.x reducers with SwiftUI views.
@@ -38,7 +40,7 @@
 | Milestone | Tasks | Done when |
 |---|---|---|
 | 0. Prove the alarm | 1–2 | The alarm test report is written and the owner has accepted it |
-| 1. Ramadan release | 3–12 | On the App Store |
+| 1. Ramadan release | 3–12, with 9A | On the App Store |
 | 2. Update | 13–15 | Masjid and jamaat times released |
 
 Guide, Calendar and the Hijri file need their own plan.
@@ -327,6 +329,38 @@ func movedFar(from: Coordinates, to: Coordinates) -> Bool      // > 25_000 m, in
 - [ ] Recheck permissions on every foreground; Today and Settings say when alerts will not fire.
 - [ ] Run tests. Commit.
 
+### Task 9A: Jumu'ah time and reminder
+
+**Files:** Create `PrayerCore/Jumuah.swift`; modify `Models.swift`, `AlertPlan.swift`, `TodayFeature.swift`, `TodayView.swift`, `Features/Settings/`; test `JumuahTests.swift`.
+
+**Interfaces — Consumes:** `AppSettings`, `DayTimes`, `planAlerts`. **Produces:**
+
+```swift
+struct JumuahSetting: Codable, Equatable { var masjidName: String; var hour, minute: Int; var reminderMinutes: Int?; var coordinates: Coordinates; var editedOn: CalendarDay }
+func jumuahDate(_ setting: JumuahSetting, on day: CalendarDay, timeZone: TimeZone) -> Date?   // nil unless Friday
+func jumuahVisible(_ setting: JumuahSetting, at: Coordinates) -> Bool                        // <= 25_000 m
+// AppSettings gains: var jumuah: JumuahSetting?      AlertKind gains: case jumuahReminder
+```
+
+The reminder is an ordinary notification (delivery `.beep`), ranks with reminders, and defaults to 30 minutes before. The time never changes the Dhuhr time or its alert.
+
+- [ ] Write failing tests (1 January 2027 is a Friday):
+
+```swift
+@Test func fridayOnly() {
+  #expect(hhmm(jumuahDate(j, on: d(2027,1,1), timeZone: ist)!) == "13:15")
+  #expect(jumuahDate(j, on: d(2027,1,2), timeZone: ist) == nil)
+}
+@Test func reminder30MinutesBefore() { /* plan contains jumuahReminder at 12:45 on 1 January */ }
+@Test func noReminderWhenNilOrHidden() { /* reminderMinutes nil, or place more than 25 km away */ }
+@Test func dhuhrAlertUnchanged() { /* Dhuhr alerts identical with and without jumuah */ }
+@Test func oldSettingsStillDecode() { /* settings.json without "jumuah" */ }
+```
+
+- [ ] Run `TEST PrayerCoreTests`, fail; implement; pass.
+- [ ] Settings: a "Jumu'ah" section (masjid name, time, reminder off or minutes). Today on Fridays: a line under Jumu'ah, "Jamaat 1:15 · <masjid>", with the last-edited date. Saving reschedules.
+- [ ] Run tests. Commit.
+
 ### Task 10: Qibla
 
 **Files:** Create `Clients/HeadingClient.swift`, `PrayerCore/Qibla.swift`, `Features/Qibla/`; tests `QiblaTests.swift`, `QiblaFeatureTests.swift`.
@@ -376,7 +410,7 @@ func movedFar(from: Coordinates, to: Coordinates) -> Bool      // > 25_000 m, in
 **Interfaces — Produces:**
 
 ```swift
-enum JamaatSlot: String, Codable, CaseIterable { case fajr, dhuhr, asr, maghrib, isha, jumuah }
+enum JamaatSlot: String, Codable, CaseIterable { case fajr, dhuhr, asr, maghrib, isha }   // Friday uses AppSettings.jumuah (Task 9A)
 enum JamaatTime: Codable, Equatable { case clock(hour: Int, minute: Int), afterAdhan(minutes: Int) }
 struct JamaatConfig: Codable, Equatable { var name: String; var coordinates: Coordinates; var times: [JamaatSlot: JamaatTime]; var editedOn: Date; var reminderMinutes: Int? }
 func jamaatDate(_ slot: JamaatSlot, config: JamaatConfig, day: DayTimes, timeZone: TimeZone) -> Date?
@@ -384,7 +418,7 @@ func jamaatVisible(_ config: JamaatConfig, at: Coordinates) -> Bool   // <= 25_0
 // AppSettings gains: var jamaat: JamaatConfig?
 ```
 
-- [ ] Write failing tests: clock 13:15; 5 minutes after Maghrib = 17:58 on 1 January Chennai; Friday uses `jumuah` in place of `dhuhr`; hidden beyond 25 km; prayer alerts identical with and without jamaat; reminder planned only when set; old `settings.json` without `jamaat` still decodes.
+- [ ] Write failing tests: clock 13:15; 5 minutes after Maghrib = 17:58 on 1 January Chennai; Friday shows `AppSettings.jumuah` in place of the `dhuhr` jamaat; hidden beyond 25 km; prayer alerts identical with and without jamaat; reminder planned only when set; old `settings.json` without `jamaat` still decodes.
 - [ ] Implement the editor (from a Masjid row or a typed name), the "Jamaat" line on Today with the last-edited date, and the optional reminder. Commit.
 
 ### Task 15: Release the update
