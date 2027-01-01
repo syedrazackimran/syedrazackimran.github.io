@@ -152,9 +152,10 @@ Explain location, then ask "While Using" permission (or search a city). Ask Hana
 ## Suhoor and Iftar
 
 - On during Ramadan, by the app's Hijri date including the user's offset. Settings has Ramadan view: Automatic, On or Off, because local moon sighting can differ by a day **(my call)**.
-- Today shows "Suhoor ends" (Fajr time) and "Iftar" (Maghrib time) above the timetable, and the next-prayer card counts down to whichever comes next. No separate Imsak margin **(my call)**.
+- Today shows "Suhoor ends" (Fajr time) and "Iftar" (Maghrib time) above the timetable, No separate Imsak margin **(my call)**.
+- The next-prayer card still counts down to the next prayer. When that is Fajr it is labelled "Suhoor ends", and when it is Maghrib, "Iftar" **(my call)**.
 - Suhoor wake alarm: off until the user turns it on, default 45 minutes before Fajr, adjustable **(my call)**. It uses AlarmKit.
-- Widgets show Suhoor or Iftar in place of the next prayer.
+- Widgets use the same labels.
 - The Maghrib alert serves as the Iftar alert.
 
 ## Jamaat times
@@ -173,7 +174,8 @@ Explain location, then ask "While Using" permission (or search a city). Ask Hana
 - iOS keeps at most 64 pending notifications. Schedule the soonest ones, refresh on every open, after settings or location changes, and with background refresh. Add a final notice asking the user to open the app before the schedule runs out. Settings shows "Alerts set until <date>".
 - One Adhan voice in version 1, so there is no voice picker **(my call)**.
 - If the alarm test shows AlarmKit cannot play the custom sound, use the system alarm sound for Fajr. A Fajr alarm that rings matters more than the Adhan clip **(my call)**. If AlarmKit cannot ring reliably at all, stop and revisit the design.
-- Audio must be licensed for redistribution, with a separate Fajr recording. No recording is chosen yet; this blocks release.
+- The full Adhan audio ships inside the app and plays offline **(my call)**.
+- Audio must be licensed for redistribution, with a separate Fajr recording. A free recording by a local muezzin with written permission would qualify **(my call)**. No recording is chosen yet; this blocks release.
 
 ## Nearby masjid
 
@@ -210,7 +212,7 @@ Settings and saved city stay on the phone. No account, analytics or server of ou
 
 ## Testing and release checks
 
-1. **First task:** on a real iPhone, prove that the Fajr alarm rings with Silent mode and a Focus on, with a custom sound, after the app has been closed for several days, and find the real sound-length limit.
+1. **First task:** on a real iPhone, prove that the Fajr alarm rings with Silent mode and a Focus on, with a custom sound, after the app has been closed for several days, find the real sound-length limit, and find how many future alarms can be scheduled, which sets how long Fajr keeps ringing if the app is not opened.
 2. Unit tests for times against saved AlAdhan results (within 1 minute), across seasons and several cities, including a high-latitude one.
 3. Compare a full month, including summer, with the owner's mosque timetable.
 4. Scholar review of rak'ats, Duha, Tahajjud, avoid times and key dates.
