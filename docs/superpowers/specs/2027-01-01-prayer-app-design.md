@@ -1,6 +1,6 @@
 # Prayer app, version 1: design
 
-Status: draft for approval. Proposed name: **Awqora** (not yet approved).
+Status: draft for approval. Proposed name: **Namaz Noor** (not yet approved).
 Items marked **(my call)** were decided by the writer and not yet confirmed by the owner.
 
 ## Intent
@@ -31,17 +31,17 @@ Ads, sign-in, social features, analytics tracking, clutter, or anything that sho
 
 ## Name and App Store listing
 
-- App name: `Awqora: Prayer Times & Qibla` (28 of 30 characters). From "awqat", times.
-- Subtitle: `Azan Alarm, Namaz & Hijri` (25 of 30).
-- Keywords (93 of 100): `salah,salat,adhan,athan,tahajjud,duha,islamic,calendar,widget,rakat,ramadan,muslim,fajr,kaaba`
-- A US App Store search on 1 January 2027 showed no app called Awqora. Trademark, domain and other storefronts are not checked. Backup: Waqtara.
+- App name: `Namaz Noor: Prayer Times` (24 of 30 characters). Noor means light.
+- Subtitle: `Qibla, Azan Alarm & Masjid` (26 of 30).
+- Keywords: `salah,salat,adhan,athan,tahajjud,duha,islamic,calendar,hijri,widget,rakat,ramadan,mosque,near,fajr`
+- App Store searches (India and US) on 1 January 2027 showed no app with "Namaz Noor" in its name. "Noor" alone is used by many apps. Trademark and domain are not checked. Backup: Namaz Ghar (India store checked only).
 
 ## Architecture
 
 The Composable Architecture (TCA), as the owner asked. Use the latest 1.x release, not the 2.0 beta **(my call)**.
 
-- Features: Onboarding, Today, Qibla, Calendar, Guide, Settings, composed in one app feature.
-- Dependency clients for prayer times, location, heading, notifications, alarms, audio, storage and the Hijri file, so each feature can be tested with `TestStore`.
+- Features: Onboarding, Today, Qibla, Masjid, Calendar, Guide, Settings, composed in one app feature.
+- Dependency clients for prayer times, location, heading, notifications, alarms, audio, mosque search, storage and the Hijri file, so each feature can be tested with `TestStore`.
 - Settings and saved city are shared with the widget extension through an App Group. Widgets read them directly and do not run a TCA store **(my call)**.
 
 ## Competitors
@@ -71,7 +71,7 @@ Target is the App Store **(my call)**, tested on the owner's iPhone first. The r
 
 ## Screens
 
-Four tabs in the system tab bar (Today, Qibla, Calendar, Guide). Settings opens from Today.
+Five tabs in the system tab bar (Today, Qibla, Masjid, Calendar, Guide). Settings opens from Today.
 
 ![Today: "After" is the design](assets/prayer-app-today.png)
 
@@ -149,6 +149,15 @@ Explain location, then ask "While Using" permission (or search a city). Ask Hana
 - If the alarm test shows AlarmKit cannot play the custom sound, use the system alarm sound for Fajr. A Fajr alarm that rings matters more than the Adhan clip **(my call)**. If AlarmKit cannot ring reliably at all, stop and revisit the design.
 - Audio must be licensed for redistribution, with a separate Fajr recording. No recording is chosen yet; this blocks release.
 
+## Nearby masjid
+
+A fifth tab, Masjid **(my call)**, lists mosques near the saved or current location: name, distance and address. Tapping one shows Directions, which opens Apple Maps.
+
+- Uses MapKit local search for "mosque": free, no key. The search goes to Apple and needs a connection. Nothing is searched until the tab is opened.
+- Offline or no results: say so and offer Retry.
+- No congregation (iqama) times. Apple Maps does not provide them.
+- How complete the results are in the owner's area is not yet tested.
+
 ## Widgets
 
 ![Icon, widgets and colours](assets/prayer-app-brand-widgets.png)
@@ -183,7 +192,7 @@ Settings and saved city stay on the phone. No account, analytics or server of ou
 
 ## Open with the owner
 
-Release date (1 Ramadan 1448 is around 8 February 2027), who reviews religious content, approval of the name, icon and Hijri file, Adhan recording and mosque timetable.
+Release date (1 Ramadan 1448 is around 8 February 2027), who reviews religious content, approval of the name, Masjid tab, icon and Hijri file, Adhan recording and mosque timetable.
 
 ## Left to the builder
 
