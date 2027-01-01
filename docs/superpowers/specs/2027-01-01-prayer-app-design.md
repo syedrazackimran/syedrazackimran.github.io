@@ -7,12 +7,12 @@ Items marked **(my call)** were decided by the writer and not yet confirmed by t
 
 A calm, minimal, premium iPhone app for daily prayer that feels like a real, native app. It shows accurate times for where you are, alerts you reliably, points to the Qibla, shows the Hijri calendar and tells you the rak'ats.
 
-The owner is building it for their portfolio, for their own daily use and for their community. Downloads and income are not goals, so quality and trust come before feature count.
+The owner is building it for their portfolio and their own daily use. Downloads and income are not goals, so quality and trust come before feature count.
 
 ## Release order **(proposed, not yet approved)**
 
 1. A real-iPhone Fajr alarm test, before anything else.
-2. First release, through TestFlight to the community and then the App Store: prayer times, alerts, Suhoor and Iftar, jamaat times, Qibla, nearby masjid, Home and Lock Screen widgets. Aim for before Ramadan (about 8 February 2027), but move the date if alerts are not reliable.
+2. First release, through TestFlight on the owner's phone and then the App Store: prayer times, alerts, Suhoor and Iftar, jamaat times, Qibla, nearby masjid, Home and Lock Screen widgets. Aim for before Ramadan (about 8 February 2027), but move the date if alerts are not reliable.
 3. Next: Guide (after scholar review), Calendar, Hijri adjustment file.
 
 The first release has no Guide or Calendar tab. Today still shows the Hijri date.
@@ -188,7 +188,7 @@ A scholar confirms the avoid times, Duha, Tahajjud and their wording. Until conf
 - If the alarm test shows AlarmKit cannot play the custom sound, use the system alarm sound for Fajr. A Fajr alarm that rings matters more than the Adhan clip **(my call)**. If AlarmKit cannot ring reliably at all, stop and revisit the design.
 - The full Adhan audio ships inside the app and plays offline **(my call)**.
 - Audio must be licensed for redistribution by whoever holds the rights.
-  - Preferred: a local muezzin's recording with written permission, including a separate Fajr one.
+  - Any other recording needs written permission from its rights holder, and Fajr needs its own.
   - Possible for Fajr: [Fajr azan at Malmö Mosque](https://commons.wikimedia.org/wiki/File:Eid_al-Fitr_Fajr_azan_at_Malm%C3%B6_Mosque_-_19_August_2012.webm), Islamic Center Malmö, CC BY 3.0, after a listen.
   - Rejected: the "Prophet's Mosque" file by ejaz215 on Wikimedia Commons. Its embedded tags suggest a copied track, so the licence cannot be relied on.
   - Until a cleared recording exists, use the system sound.
@@ -246,7 +246,7 @@ Settings and saved city stay on the phone. No account, analytics or server of ou
 
 - **Scope against the date.** 1 Ramadan is 8 February by Umm al-Qura, probably 9 February in India. A smaller Ramadan build would move Masjid search and jamaat times to an update.
 - **Scholar:** a name by about 10 January and answers by about 25 January (proposed).
-- **iOS 26 minimum:** confirm the community's phones support it.
+- **iOS 26 minimum:** confirm the owner's iPhone runs it.
 - **Mosque timetable:** needed early, to check the Karachi method and the Asr default.
 - Adhan recordings, and approval of the name, icon, Masjid tab and Hijri file.
 - Before building Today, sketch its busiest state (Ramadan with jamaat times). The current mockups lack the Masjid tab and the Duha, Tahajjud, Suhoor and jamaat rows.
