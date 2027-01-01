@@ -1,6 +1,6 @@
 # Prayer app, version 1: design
 
-Status: draft for approval. Working title: "Prayer app" (name not chosen).
+Status: draft for approval. Proposed name: **Awqora** (not yet approved).
 Items marked **(my call)** were decided by the writer and not yet confirmed by the owner.
 
 ## Intent
@@ -28,6 +28,34 @@ Ads, sign-in, social features, analytics tracking, clutter, or anything that sho
 - The app lives in its own repository, not in the portfolio repository that holds this document.
 - Free app **(my call)**.
 - Support Dynamic Type, VoiceOver, light and dark mode.
+
+## Name and App Store listing
+
+- App name: `Awqora: Prayer Times & Qibla` (28 of 30 characters). From "awqat", times.
+- Subtitle: `Azan Alarm, Namaz & Hijri` (25 of 30).
+- Keywords (93 of 100): `salah,salat,adhan,athan,tahajjud,duha,islamic,calendar,widget,rakat,ramadan,muslim,fajr,kaaba`
+- A US App Store search on 1 January 2027 showed no app called Awqora. Trademark, domain and other storefronts are not checked. Backup: Waqtara.
+
+## Architecture
+
+The Composable Architecture (TCA), as the owner asked. Use the latest 1.x release, not the 2.0 beta **(my call)**.
+
+- Features: Onboarding, Today, Qibla, Calendar, Guide, Settings, composed in one app feature.
+- Dependency clients for prayer times, location, heading, notifications, alarms, audio, storage and the Hijri file, so each feature can be tested with `TestStore`.
+- Settings and saved city are shared with the widget extension through an App Group. Widgets read them directly and do not run a TCA store **(my call)**.
+
+## Competitors
+
+From comparison articles dated December 2026, some written by competing apps. Not installed or tested.
+
+| App | Noted for |
+|---|---|
+| Pillars | Free, no ads, widgets, mosque times on iPhone. Closest to this design. |
+| MAWAQIT | Your own mosque's times, free, no ads |
+| Muslim Pro | Broadest features; ads in the free version, widgets in Premium |
+| Athan (IslamicFinder) | Many features; ads in the free version |
+
+Where this app aims to be better: calm premium design, clear Duha, Tahajjud and avoid times, offline, no ads, no tracking. Pillars already covers much of this, so quality is what has to set it apart.
 
 ## Approaches considered
 
@@ -123,11 +151,27 @@ Explain location, then ask "While Using" permission (or search a city). Ask Hana
 
 ## Widgets
 
-One Home Screen widget and one Lock Screen widget: next prayer, time and countdown. They read the same saved location and settings as the app.
+![Icon, widgets and colours](assets/prayer-app-brand-widgets.png)
+
+- Home Screen: small (next prayer, time, countdown) and medium (that plus the five times).
+- Lock Screen: inline, rectangular and circular. The system sets their colours.
+- Each reads the saved location and settings. Timelines change at each prayer time.
+
+## Icon, colour and images
+
+- Icon: arch and sun, option A **(my call)**, built in Icon Composer.
+- Light: ivory `#f6f2e9`, ink `#17221d`, muted `#55605a`, emerald `#0f4a37`, gold text `#7d6026`, warning `#8a4b08`.
+- Dark: night `#07110e`, ivory text `#f1ebdc`, gold `#d3b470`.
+- Text colours above measure at least 5.3:1 on their background.
+- No photographs. SF Symbols for icons; the compass and arch are drawn in code.
+
+## Hijri adjustment file (proposed, needs owner approval)
+
+A small JSON file on GitHub Pages holds the Hijri day adjustment per country, for moon sighting announcements. The app fetches it at most once a day, keeps the last copy, and works without it. A user's own adjustment overrides it. Someone must update it each month. Prayer times need no remote file.
 
 ## Data and privacy
 
-Settings and saved city stay on the phone. No account, server or analytics. City search and place names go through Apple. Publish a privacy policy page before release.
+Settings and saved city stay on the phone. No account, analytics or server of our own. If the Hijri file is approved, GitHub receives an ordinary web request with no user data added. City search and place names go through Apple. Publish a privacy policy page before release.
 
 ## Testing and release checks
 
@@ -139,8 +183,8 @@ Settings and saved city stay on the phone. No account, server or analytics. City
 
 ## Open with the owner
 
-Release date (1 Ramadan 1448 is around 8 February 2027), who reviews religious content, app name, Adhan recording and mosque timetable.
+Release date (1 Ramadan 1448 is around 8 February 2027), who reviews religious content, approval of the name, icon and Hijri file, Adhan recording and mosque timetable.
 
 ## Left to the builder
 
-Code architecture, storage technology, animation details, app icon draft.
+Module layout, storage technology, animation details.
