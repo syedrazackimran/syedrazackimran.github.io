@@ -179,7 +179,11 @@ Explain location, then ask "While Using" permission (or search a city). Ask Hana
 
 ## Nearby masjid
 
-A fifth tab, Masjid **(my call)**, lists mosques near the saved or current location: name, distance and address. Tapping one shows Directions, which opens Apple Maps.
+A fifth tab, Masjid **(my call)**, lists mosques near the saved or current location: name, distance and address. Each row also has an arrow pointing toward the mosque. Tapping one shows Directions, which opens Apple Maps for the route.
+
+- Masjid search only. A search box finds a mosque by name or area; other places are not shown.
+- Apple Maps may return places that are not mosques. Keep results whose category or name indicates a mosque (masjid, mosque, jama, pallivasal), and check the rule against real results so real mosques are not dropped **(my call)**.
+- Distance is in a straight line, so the road distance can be longer.
 
 - Uses MapKit local search for "mosque": free, no key. The search goes to Apple and needs a connection. Nothing is searched until the tab is opened.
 - Offline or no results: say so and offer Retry.
