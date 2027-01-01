@@ -175,7 +175,11 @@ Explain location, then ask "While Using" permission (or search a city). Ask Hana
 - One Adhan voice in version 1, so there is no voice picker **(my call)**.
 - If the alarm test shows AlarmKit cannot play the custom sound, use the system alarm sound for Fajr. A Fajr alarm that rings matters more than the Adhan clip **(my call)**. If AlarmKit cannot ring reliably at all, stop and revisit the design.
 - The full Adhan audio ships inside the app and plays offline **(my call)**.
-- Audio must be licensed for redistribution, with a separate Fajr recording. A free recording by a local muezzin with written permission would qualify **(my call)**. No recording is chosen yet; this blocks release.
+- Audio must be licensed for redistribution. Candidates, both CC BY 3.0 on Wikimedia Commons (licence pages read 1 January 2027, audio not yet listened to):
+  - Fajr: [Fajr azan at Malmö Mosque](https://commons.wikimedia.org/wiki/File:Eid_al-Fitr_Fajr_azan_at_Malm%C3%B6_Mosque_-_19_August_2012.webm), Islamic Center Malmö (4 min 8 s).
+  - Other prayers: [Call to prayer from the Prophet's Mosque](https://commons.wikimedia.org/wiki/File:33937_ejaz215_call-to-prayer-from-the-prophet-s-mo.ogg), uploaded by ejaz215 (3 min 7 s). Who made the original recording is less certain.
+- CC BY requires credit, a licence link and a note of changes, shown on a Credits screen in Settings.
+- Do not use collections that give no licence from the rights holder.
 
 ## Nearby masjid
 
@@ -224,7 +228,7 @@ Settings and saved city stay on the phone. No account, analytics or server of ou
 
 ## Open with the owner
 
-Release date (1 Ramadan 1448 is around 8 February 2027), who reviews religious content, approval of the name, Masjid tab, icon and Hijri file, Adhan recording and mosque timetable.
+Release date (1 Ramadan 1448 is around 8 February 2027), who reviews religious content, approval of the name, Masjid tab, icon and Hijri file, approval of the two Adhan recordings, mosque timetable.
 
 ## Left to the builder
 
