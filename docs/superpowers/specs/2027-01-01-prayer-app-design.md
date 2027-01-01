@@ -7,6 +7,16 @@ Items marked **(my call)** were decided by the writer and not yet confirmed by t
 
 A calm, minimal, premium iPhone app for daily prayer that feels like a real, native app. It shows accurate times for where you are, alerts you reliably, points to the Qibla, shows the Hijri calendar and tells you the rak'ats.
 
+The owner is building it for their portfolio, for their own daily use and for their community. Downloads and income are not goals, so quality and trust come before feature count.
+
+## Release order **(proposed, not yet approved)**
+
+1. A real-iPhone Fajr alarm test, before anything else.
+2. First release, through TestFlight to the community and then the App Store: prayer times, alerts, Qibla, nearby masjid, Home and Lock Screen widgets. Aim for before Ramadan (about 8 February 2027), but move the date if alerts are not reliable.
+3. Next: Guide (after scholar review), Calendar, Hijri adjustment file.
+
+The first release has no Guide or Calendar tab. Today still shows the Hijri date.
+
 ## Goals
 
 - Open the app and know the next prayer and time left within about two seconds.
