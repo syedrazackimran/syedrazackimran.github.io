@@ -1,6 +1,6 @@
 # Prayer app, version 1: design
 
-Status: draft for approval. Proposed name: **Namaz Noor** (not yet approved).
+Status: approved on 1 January 2027 on the owner's instruction, after an Opus review and its fixes. Proposed name: **Namaz Noor**. Open items are listed at the end.
 Items marked **(my call)** were decided by the writer and not yet confirmed by the owner.
 
 ## Intent
@@ -96,11 +96,13 @@ The mockups show layout and mood. Where they differ from the text, the text wins
 3. Timetable with no card around it: Fajr, Sunrise, Dhuhr (named Jumu'ah on Fridays), Asr, Maghrib, Isha. Each prayer shows its Arabic name and alert state; tapping it changes the alert.
 4. Quiet rows: Duha window (under Sunrise), and Tahajjud start (under Isha). Sunrise and Maghrib serve as sun rise and set.
 
+From the end of the sunrise avoid period to Dhuhr the "Now" line shows Duha time, or nothing if Duha is hidden; from Isha to Fajr it shows Isha.
+
 The screen scrolls at large text sizes. Past rows are dimmed but keep 4.5:1 contrast. After Isha, the card shows tomorrow's Fajr.
 
 ### Qibla
 
-Follows the system light or dark setting (the mockup shows dark) **(my call)**. Compass using true heading, with the bearing in degrees. Haptic and gold glow within ±3° **(my call)**. Ask for calibration when heading accuracy is poor. With a manually chosen city, show that city's bearing and say the compass assumes you are there.
+Follows the system light or dark setting (the mockup shows dark) **(my call)**. Compass using true heading, with the bearing in degrees. Haptic and gold glow within ±3° **(my call)**. Ask for calibration when heading accuracy is poor. With a manually chosen city, show that city's bearing and say the compass assumes you are there. If true heading is unavailable (negative, for example without location permission), do not substitute magnetic heading: show the bearing from true north on a still dial, with a button to allow location.
 
 ### Calendar
 
@@ -146,12 +148,18 @@ Explain location, then ask "While Using" permission (or search a city). Ask Hana
 - Duha: sunrise + 20 min to Dhuhr − 10 min.
 - Avoid: sunrise to +20 min; Dhuhr − 10 min to Dhuhr; Maghrib − 20 min to Maghrib. Margins are editable **(my call** on the defaults; scholar to confirm).
 - Tahajjud: last third of the night from Maghrib to the next Fajr.
-- Location: Core Location, reduced accuracy is enough. City search with MapKit on submit; save the result with its time zone. A city chosen by hand stays until the user changes it. When using the phone's location, recheck when the app opens; if the phone has moved more than 25 km **(my call)**, update times and alerts and say so.
+- Location: Core Location. Reduced accuracy is enough for prayer times and Qibla bearing. City search with MapKit on submit; save the result with its time zone. A city chosen by hand stays until the user changes it. When using the phone's location, recheck when the app opens; if the phone has moved more than 25 km **(my call)**, update times and alerts and say so.
 - Offline: times still work from coordinates or the saved city. City search needs internet.
+
+## Religious review before the first release
+
+A scholar confirms the avoid times, Duha, Tahajjud and their wording. Until confirmed, those rows and the amber line are hidden. Draft wording before Maghrib, also to be confirmed: "Avoid voluntary prayer. If you have not prayed today's Asr, pray it now."
 
 ## Suhoor and Iftar
 
-- On during Ramadan, by the app's Hijri date including the user's offset. Settings has Ramadan view: Automatic, On or Off, because local moon sighting can differ by a day **(my call)**.
+- Settings has Ramadan view: Automatic, On or Off. Automatic never switches silently, because local moon sighting can differ from the Umm al-Qura date by a day.
+- From 29 Sha'ban (app date) Today asks "Has Ramadan started where you are?" (Today, Tomorrow, Not yet), and the answer sets the offset. From 29 Ramadan it asks the same about Eid.
+- Ramadan view and the Suhoor alarm stay on until the user confirms Eid, for at most 2 days past the calculated end. Suhoor alarms are scheduled through that margin.
 - Today shows "Suhoor ends" (Fajr time) and "Iftar" (Maghrib time) above the timetable, No separate Imsak margin **(my call)**.
 - The next-prayer card still counts down to the next prayer. When that is Fajr it is labelled "Suhoor ends", and when it is Maghrib, "Iftar" **(my call)**.
 - Suhoor wake alarm: off until the user turns it on, default 45 minutes before Fajr, adjustable **(my call)**. It uses AlarmKit.
@@ -170,14 +178,20 @@ Explain location, then ask "While Using" permission (or search a city). Ask Hana
 
 - Per prayer: **Alarm** (AlarmKit, rings through Silent and Focus), **Adhan notification**, **Beep**, **Silent notification**, or **Off**.
 - Default: Alarm for Fajr, Adhan notification for the rest **(my call)**. If alarm permission is refused, fall back to a notification and say so.
-- Alert sounds are clips of 30 seconds or less. Tapping an alert opens the app and offers the full Adhan.
-- iOS keeps at most 64 pending notifications. Schedule the soonest ones, refresh on every open, after settings or location changes, and with background refresh. Add a final notice asking the user to open the app before the schedule runs out. Settings shows "Alerts set until <date>".
+- Alert clips are at most 29 seconds, CAF, in the app bundle.
+- Tapping a notification opens the app and offers the full Adhan. The alarm has Stop and an Open button that does the same.
+- iOS keeps at most 64 pending notifications. AlarmKit alarms are outside that count. Fill prayer alerts first, for at least 7 days, then reminders with what is left. Keep one slot for the "open the app" notice. Add only the soonest requests.
+- Reschedule on every open, on settings or location change, and on time-zone or clock change. Background refresh is best effort; correct alerts must not depend on it.
+- If the alarm limit is reached, keep the soonest alarms. "Alerts set until" shows the earlier of the alarm and notification end dates. Settings warns that alarms fail if the app is hidden or locked with Face ID.
+- Schedule each alert as an exact instant. Show times in the saved city's time zone.
 - One Adhan voice in version 1, so there is no voice picker **(my call)**.
 - If the alarm test shows AlarmKit cannot play the custom sound, use the system alarm sound for Fajr. A Fajr alarm that rings matters more than the Adhan clip **(my call)**. If AlarmKit cannot ring reliably at all, stop and revisit the design.
 - The full Adhan audio ships inside the app and plays offline **(my call)**.
-- Audio must be licensed for redistribution. Candidates, both CC BY 3.0 on Wikimedia Commons (licence pages read 1 January 2027, audio not yet listened to):
-  - Fajr: [Fajr azan at Malmö Mosque](https://commons.wikimedia.org/wiki/File:Eid_al-Fitr_Fajr_azan_at_Malm%C3%B6_Mosque_-_19_August_2012.webm), Islamic Center Malmö (4 min 8 s).
-  - Other prayers: [Call to prayer from the Prophet's Mosque](https://commons.wikimedia.org/wiki/File:33937_ejaz215_call-to-prayer-from-the-prophet-s-mo.ogg), uploaded by ejaz215 (3 min 7 s). Who made the original recording is less certain.
+- Audio must be licensed for redistribution by whoever holds the rights.
+  - Preferred: a local muezzin's recording with written permission, including a separate Fajr one.
+  - Possible for Fajr: [Fajr azan at Malmö Mosque](https://commons.wikimedia.org/wiki/File:Eid_al-Fitr_Fajr_azan_at_Malm%C3%B6_Mosque_-_19_August_2012.webm), Islamic Center Malmö, CC BY 3.0, after a listen.
+  - Rejected: the "Prophet's Mosque" file by ejaz215 on Wikimedia Commons. Its embedded tags suggest a copied track, so the licence cannot be relied on.
+  - Until a cleared recording exists, use the system sound.
 - CC BY requires credit, a licence link and a note of changes, shown on a Credits screen in Settings.
 - Do not use collections that give no licence from the rights holder.
 
@@ -186,10 +200,12 @@ Explain location, then ask "While Using" permission (or search a city). Ask Hana
 A fifth tab, Masjid **(my call)**, lists mosques near the saved or current location: name, distance and address. Each row also has an arrow pointing toward the mosque. Tapping one shows Directions, which opens Apple Maps for the route.
 
 - Masjid search only. A search box finds a mosque by name or area; other places are not shown.
-- Apple Maps may return places that are not mosques. Keep results whose category or name indicates a mosque (masjid, mosque, jama, pallivasal), and check the rule against real results so real mosques are not dropped **(my call)**.
+- MapKit has no mosque category. Run several queries (mosque, masjid, pallivasal, and Tamil and Urdu spellings) and merge duplicates. Drop a result only if its category is clearly unrelated, such as restaurant, store or school. Do not require a name match. Test against 20 known Chennai mosques before building the tab.
+- The tab asks for temporary full accuracy. Without it, or with a chosen city, show distances as approximate ("from city centre" for a chosen city) and hide the arrow.
+- The arrow uses the same compass heading as Qibla.
 - Distance is in a straight line, so the road distance can be longer.
 
-- Uses MapKit local search for "mosque": free, no key. The search goes to Apple and needs a connection. Nothing is searched until the tab is opened.
+- Uses MapKit local search: free, no key. The search goes to Apple and needs a connection. Nothing is searched until the tab is opened.
 - Offline or no results: say so and offer Retry.
 - No congregation (iqama) times. Apple Maps does not provide them.
 - How complete the results are in the owner's area is not yet tested.
@@ -200,14 +216,14 @@ A fifth tab, Masjid **(my call)**, lists mosques near the saved or current locat
 
 - Home Screen: small (next prayer, time, countdown) and medium (that plus the five times).
 - Lock Screen: inline, rectangular and circular. The system sets their colours.
-- Each reads the saved location and settings. Timelines change at each prayer time.
+- Each reads the saved location and settings. A timeline holds several days of prayer changes and uses live countdown text. The app reloads timelines after any settings, location or Ramadan change.
 
 ## Icon, colour and images
 
 - Icon: arch and sun, option A **(my call)**, built in Icon Composer.
 - Light: ivory `#f6f2e9`, ink `#17221d`, muted `#55605a`, emerald `#0f4a37`, gold text `#7d6026`, warning `#8a4b08`.
 - Dark: night `#07110e`, ivory text `#f1ebdc`, gold `#d3b470`.
-- Text colours above measure at least 5.3:1 on their background.
+- Text colours above measure at least 5.3:1 on their background. The warning colour is unreadable on emerald: on the card and in dark mode use a light amber, and pick a dark-mode muted colour, each at least 4.5:1.
 - No photographs. SF Symbols for icons; the compass and arch are drawn in code.
 
 ## Hijri adjustment file (proposed, needs owner approval)
@@ -220,15 +236,20 @@ Settings and saved city stay on the phone. No account, analytics or server of ou
 
 ## Testing and release checks
 
-1. **First task:** on a real iPhone, prove that the Fajr alarm rings with Silent mode and a Focus on, with a custom sound, after the app has been closed for several days, find the real sound-length limit, and find how many future alarms can be scheduled, which sets how long Fajr keeps ringing if the app is not opened.
-2. Unit tests for times against saved AlAdhan results (within 1 minute), across seasons and several cities, including a high-latitude one.
+1. **First task:** on a real iPhone, prove that the Fajr alarm rings with Silent mode and a Focus on, with a custom sound, after the app has been closed for several days, find the real sound-length limit, check whether the sound repeats until stopped, check what happens when the app is hidden or locked, and find how many future alarms can be scheduled, which sets how long Fajr keeps ringing if the app is not opened.
+2. Unit tests for times against saved AlAdhan results (within 1 minute), across seasons and several cities, including a high-latitude one. Use the same method, Asr school and high-latitude rule on both sides, and allow for the library's +1 minute on Dhuhr for Karachi. If no times can be calculated (polar regions), say so and schedule nothing.
 3. Compare a full month, including summer, with the owner's mosque timetable.
 4. Scholar review of rak'ats, Duha, Tahajjud, avoid times and key dates.
 5. Check large text, VoiceOver, both appearances and the glass setting.
 
 ## Open with the owner
 
-Release date (1 Ramadan 1448 is around 8 February 2027), who reviews religious content, approval of the name, Masjid tab, icon and Hijri file, approval of the two Adhan recordings, mosque timetable.
+- **Scope against the date.** 1 Ramadan is 8 February by Umm al-Qura, probably 9 February in India. A smaller Ramadan build would move Masjid search and jamaat times to an update.
+- **Scholar:** a name by about 10 January and answers by about 25 January (proposed).
+- **iOS 26 minimum:** confirm the community's phones support it.
+- **Mosque timetable:** needed early, to check the Karachi method and the Asr default.
+- Adhan recordings, and approval of the name, icon, Masjid tab and Hijri file.
+- Before building Today, sketch its busiest state (Ramadan with jamaat times). The current mockups lack the Masjid tab and the Duha, Tahajjud, Suhoor and jamaat rows.
 
 ## Left to the builder
 
